@@ -1,18 +1,25 @@
-// eslint.config.js
-import { defineConfig } from "eslint/config";
+import js from '@eslint/js';
+import globals from 'globals';
 
-export default defineConfig([
+export default [
+  js.configs.recommended,
   {
-    files: ["**/*.js"],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...globals.node, // Добавляет глобальные переменные Node.js (process, console и т.д.)
+      },
+    },
     rules: {
-      // Основные правила стиля кода, автоматически исправляемые при сохранении
-      "semi": ["error", "always"],           // Требовать точку с запятой
-      "quotes": ["error", "double"],         // Использовать двойные кавычки
-      "prefer-const": "error",               // Предпочитать const, если переменная не переприсваивается
-      "no-unused-vars": "warn",              // Предупреждать о неиспользуемых переменных
-      "no-undef": "error",                   // Запрещать использование необъявленных переменных
-      "eqeqeq": ["error", "always"],         // Требовать === вместо ==
-      "curly": "error",                      // Требовать фигурные скобки для блоков
+      'no-unused-vars': 'warn', // Предупреждение о неиспользуемых переменных
+      'no-console': 'off', // Разрешаем console.log
+      eqeqeq: 'error', // Требуем === вместо ==
+      curly: 'error', // Требуем фигурные скобки для блоков
+      indent: ['error', 2], // Отступ в 2 пробела
+      quotes: ['error', 'single'], // Одинарные кавычки
+      semi: ['error', 'always'], // Точка с запятой в конце
+      'no-multi-spaces': 'error', // Проверка на лишние пробелы
     },
   },
-]);
+];
